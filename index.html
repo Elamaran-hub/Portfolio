@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elamaran Y — Embedded Systems & IoT Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #181818;
+    --accent: #00ff88;
+    --accent2: #00ccff;
+    --text: #f0f0f0;
+    --muted: #888;
+    --border: rgba(255,255,255,0.08);
+    --card: #141414;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    font-size:15px;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:9999;
+    opacity:0.4;
+  }
+
+  /* SIDEBAR */
+  .sidebar{
+    position:fixed;
+    left:0;top:0;bottom:0;
+    width:280px;
+    background:var(--bg2);
+    border-right:1px solid var(--border);
+    display:flex;
+    flex-direction:column;
+    padding:2rem 1.5rem;
+    z-index:100;
+    overflow-y:auto;
+  }
+  .avatar-wrap{
+    width:80px;height:80px;
+    border-radius:50%;
+    border:2px solid var(--accent);
+    overflow:hidden;
+    margin-bottom:1rem;
+    background:var(--bg3);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Mono',monospace;
+    font-size:1.4rem;
+    color:var(--accent);
+    flex-shrink:0;
+  }
+  .sidebar-name{
+    font-family:'Syne',sans-serif;
+    font-size:1.15rem;
+    font-weight:700;
+    color:var(--text);
+    margin-bottom:0.2rem;
+  }
+  .sidebar-title{
+    font-size:0.78rem;
+    color:var(--muted);
+    line-height:1.5;
+    margin-bottom:1rem;
+  }
+  .status-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:rgba(0,255,136,0.08);
+    border:1px solid rgba(0,255,136,0.2);
+    color:var(--accent);
+    font-size:0.68rem;
+    font-family:'Space Mono',monospace;
+    padding:5px 10px;
+    border-radius:20px;
+    margin-bottom:1.5rem;
+    letter-spacing:0.03em;
+  }
+  .status-badge::before{
+    content:'';
+    width:6px;height:6px;
+    background:var(--accent);
+    border-radius:50%;
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+  
+  .nav-links{
+    list-style:none;
+    flex:1;
+  }
+  .nav-links li{margin-bottom:2px;}
+  .nav-links a{
+    display:flex;align-items:center;gap:10px;
+    padding:8px 12px;
+    border-radius:8px;
+    color:var(--muted);
+    text-decoration:none;
+    font-size:0.85rem;
+    font-weight:500;
+    transition:all 0.2s;
+    letter-spacing:0.02em;
+  }
+  .nav-links a:hover,.nav-links a.active{
+    background:rgba(0,255,136,0.07);
+    color:var(--accent);
+  }
+  .nav-icon{font-size:1rem;width:18px;text-align:center;}
+
+  .sidebar-social{
+    display:flex;gap:12px;
+    padding-top:1.5rem;
+    border-top:1px solid var(--border);
+    margin-top:1rem;
+  }
+  .sidebar-social a{
+    color:var(--muted);
+    text-decoration:none;
+    font-size:0.75rem;
+    font-family:'Space Mono',monospace;
+    transition:color 0.2s;
+    display:flex;align-items:center;gap:4px;
+  }
+  .sidebar-social a:hover{color:var(--accent);}
+
+  /* MAIN */
+  .main{
+    margin-left:280px;
+    min-height:100vh;
+    padding:3rem 3.5rem;
+  }
+
+  /* SECTIONS */
+  section{
+    min-height:100vh;
+    padding-bottom:5rem;
+    border-bottom:1px solid var(--border);
+    margin-bottom:1rem;
+  }
+  section:last-child{border-bottom:none;}
+
+  /* HERO */
+  #home{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding-top:4rem;
+    min-height:100vh;
+  }
+  .greeting{
+    font-family:'Space Mono',monospace;
+    font-size:0.85rem;
+    color:var(--accent);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    margin-bottom:1rem;
+  }
+  .hero-name{
+    font-family:'Syne',sans-serif;
+    font-size:clamp(2.8rem,5vw,4.5rem);
+    font-weight:800;
+    line-height:1.05;
+    color:var(--text);
+    margin-bottom:0.5rem;
+    letter-spacing:-0.02em;
+  }
+  .hero-name span{color:var(--accent);}
+  .hero-tagline{
+    font-size:1.1rem;
+    color:var(--muted);
+    margin-bottom:2rem;
+    max-width:480px;
+    font-weight:300;
+  }
+  .hero-desc{
+    font-size:0.95rem;
+    color:rgba(240,240,240,0.7);
+    max-width:520px;
+    margin-bottom:2.5rem;
+    line-height:1.9;
+  }
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--accent);
+    color:#000;
+    font-family:'Space Mono',monospace;
+    font-size:0.78rem;
+    font-weight:700;
+    padding:10px 20px;
+    border-radius:6px;
+    text-decoration:none;
+    letter-spacing:0.05em;
+    transition:all 0.2s;
+    border:none;cursor:pointer;
+  }
+  .btn-primary:hover{background:#00cc6e;transform:translateY(-1px);}
+  .btn-outline{
+    background:transparent;
+    color:var(--text);
+    font-family:'Space Mono',monospace;
+    font-size:0.78rem;
+    padding:10px 20px;
+    border-radius:6px;
+    text-decoration:none;
+    letter-spacing:0.05em;
+    border:1px solid var(--border);
+    transition:all 0.2s;
+    cursor:pointer;
+  }
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-top:3rem;
+    max-width:540px;
+  }
+  .stat-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:1rem;
+  }
+  .stat-num{
+    font-family:'Syne',sans-serif;
+    font-size:1.6rem;
+    font-weight:800;
+    color:var(--accent);
+  }
+  .stat-label{
+    font-size:0.72rem;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    margin-top:2px;
+  }
+
+  /* SECTION HEADING */
+  .section-label{
+    font-family:'Space Mono',monospace;
+    font-size:0.72rem;
+    color:var(--accent);
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    margin-bottom:0.5rem;
+  }
+  .section-title{
+    font-family:'Syne',sans-serif;
+    font-size:2rem;
+    font-weight:800;
+    color:var(--text);
+    margin-bottom:2.5rem;
+    letter-spacing:-0.02em;
+  }
+
+  /* ABOUT */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:3rem;
+    align-items:start;
+  }
+  .about-text p{
+    color:rgba(240,240,240,0.75);
+    margin-bottom:1rem;
+    font-size:0.95rem;
+    line-height:1.9;
+  }
+  .info-table{margin-top:1.5rem;}
+  .info-row{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+    border-bottom:1px solid var(--border);
+    font-size:0.85rem;
+  }
+  .info-label{color:var(--muted);font-family:'Space Mono',monospace;font-size:0.75rem;}
+  .info-val{color:var(--text);}
+  .tech-tags{
+    display:flex;flex-wrap:wrap;gap:8px;
+    margin-top:1.5rem;
+  }
+  .tag{
+    background:var(--bg3);
+    border:1px solid var(--border);
+    color:rgba(240,240,240,0.8);
+    font-size:0.75rem;
+    font-family:'Space Mono',monospace;
+    padding:4px 10px;
+    border-radius:4px;
+    transition:all 0.2s;
+  }
+  .tag:hover{border-color:var(--accent);color:var(--accent);}
+  .tag.accent{border-color:rgba(0,255,136,0.3);color:var(--accent);}
+
+  /* EXPERIENCE */
+  .timeline{position:relative;padding-left:2rem;}
+  .timeline::before{
+    content:'';
+    position:absolute;left:0;top:0;bottom:0;
+    width:1px;
+    background:var(--border);
+  }
+  .timeline-item{
+    position:relative;
+    padding-bottom:2.5rem;
+  }
+  .timeline-item::before{
+    content:'';
+    position:absolute;
+    left:-2.35rem;
+    top:5px;
+    width:10px;height:10px;
+    border-radius:50%;
+    background:var(--accent);
+    border:2px solid var(--bg);
+    box-shadow:0 0 0 3px rgba(0,255,136,0.15);
+  }
+  .tl-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:0.3rem;
+  }
+  .tl-role{
+    font-family:'Syne',sans-serif;
+    font-size:1rem;
+    font-weight:700;
+    color:var(--text);
+  }
+  .tl-period{
+    font-family:'Space Mono',monospace;
+    font-size:0.7rem;
+    color:var(--accent);
+    background:rgba(0,255,136,0.07);
+    padding:3px 8px;
+    border-radius:4px;
+    white-space:nowrap;
+  }
+  .tl-company{
+    font-size:0.82rem;
+    color:var(--muted);
+    margin-bottom:0.7rem;
+  }
+  .tl-desc{
+    font-size:0.88rem;
+    color:rgba(240,240,240,0.65);
+    line-height:1.8;
+  }
+  .tl-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:0.8rem;}
+  .tl-tag{
+    background:rgba(0,204,255,0.07);
+    border:1px solid rgba(0,204,255,0.15);
+    color:var(--accent2);
+    font-size:0.68rem;
+    font-family:'Space Mono',monospace;
+    padding:3px 8px;
+    border-radius:3px;
+  }
+
+  /* PROJECTS */
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+  }
+  .project-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:1.5rem;
+    position:relative;
+    overflow:hidden;
+    transition:all 0.3s;
+    cursor:pointer;
+  }
+  .project-card::before{
+    content:'';
+    position:absolute;
+    top:0;left:0;right:0;
+    height:2px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    opacity:0;
+    transition:opacity 0.3s;
+  }
+  .project-card:hover{
+    border-color:rgba(0,255,136,0.25);
+    transform:translateY(-3px);
+  }
+  .project-card:hover::before{opacity:1;}
+  .project-num{
+    font-family:'Space Mono',monospace;
+    font-size:0.65rem;
+    color:var(--muted);
+    letter-spacing:0.1em;
+    margin-bottom:0.8rem;
+  }
+  .project-title{
+    font-family:'Syne',sans-serif;
+    font-size:1rem;
+    font-weight:700;
+    color:var(--text);
+    margin-bottom:0.6rem;
+    line-height:1.3;
+  }
+  .project-desc{
+    font-size:0.82rem;
+    color:rgba(240,240,240,0.55);
+    line-height:1.8;
+    margin-bottom:1rem;
+  }
+  .project-stack{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;}
+  .stack-chip{
+    background:var(--bg3);
+    color:rgba(240,240,240,0.6);
+    font-size:0.65rem;
+    font-family:'Space Mono',monospace;
+    padding:3px 7px;
+    border-radius:3px;
+    border:1px solid var(--border);
+  }
+  .project-link{
+    position:absolute;
+    top:1.2rem;right:1.2rem;
+    color:var(--muted);
+    font-size:0.9rem;
+    text-decoration:none;
+    transition:color 0.2s;
+  }
+  .project-link:hover{color:var(--accent);}
+
+  /* SKILLS */
+  .skills-outer{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+  .skill-group-title{
+    font-family:'Space Mono',monospace;
+    font-size:0.72rem;
+    color:var(--accent);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    margin-bottom:1rem;
+    padding-bottom:0.5rem;
+    border-bottom:1px solid var(--border);
+  }
+  .skill-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:0.9rem;
+  }
+  .skill-name{
+    font-size:0.85rem;
+    color:rgba(240,240,240,0.8);
+    min-width:140px;
+  }
+  .skill-bar{
+    flex:1;
+    height:3px;
+    background:var(--bg3);
+    border-radius:2px;
+    margin:0 1rem;
+    overflow:hidden;
+  }
+  .skill-fill{
+    height:100%;
+    border-radius:2px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    transform-origin:left;
+    animation:fillBar 1s ease forwards;
+    transform:scaleX(0);
+  }
+  @keyframes fillBar{to{transform:scaleX(1);}}
+  .skill-pct{
+    font-family:'Space Mono',monospace;
+    font-size:0.68rem;
+    color:var(--muted);
+    min-width:32px;
+    text-align:right;
+  }
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
+  .contact-intro{
+    font-size:0.95rem;
+    color:rgba(240,240,240,0.65);
+    line-height:1.9;
+    margin-bottom:2rem;
+  }
+  .contact-item{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:12px 0;
+    border-bottom:1px solid var(--border);
+    text-decoration:none;
+    color:var(--text);
+    transition:color 0.2s;
+  }
+  .contact-item:hover{color:var(--accent);}
+  .contact-icon{
+    width:36px;height:36px;
+    background:var(--bg3);
+    border:1px solid var(--border);
+    border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:0.9rem;
+    flex-shrink:0;
+  }
+  .contact-label{font-size:0.72rem;color:var(--muted);display:block;margin-bottom:1px;}
+  .contact-val{font-size:0.88rem;}
+  
+  .contact-form{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:1.5rem;
+  }
+  .form-group{margin-bottom:1rem;}
+  .form-label{
+    display:block;
+    font-size:0.72rem;
+    color:var(--muted);
+    font-family:'Space Mono',monospace;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .form-input,.form-textarea{
+    width:100%;
+    background:var(--bg3);
+    border:1px solid var(--border);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    font-size:0.88rem;
+    padding:10px 12px;
+    border-radius:6px;
+    outline:none;
+    transition:border-color 0.2s;
+    resize:vertical;
+  }
+  .form-input:focus,.form-textarea:focus{border-color:var(--accent);}
+  .form-textarea{min-height:100px;}
+
+  /* CERT BADGE */
+  .cert-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(0,204,255,0.07);
+    border:1px solid rgba(0,204,255,0.2);
+    color:var(--accent2);
+    font-size:0.75rem;
+    font-family:'Space Mono',monospace;
+    padding:6px 12px;
+    border-radius:6px;
+    margin-right:8px;
+    margin-bottom:8px;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar{width:4px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:2px;}
+
+  /* FADE IN */
+  .fade-in{
+    opacity:0;
+    transform:translateY(20px);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible{opacity:1;transform:translateY(0);}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .sidebar{display:none;}
+    .main{margin-left:0;padding:2rem 1.5rem;}
+    .about-grid,.skills-outer,.contact-grid,.projects-grid{grid-template-columns:1fr;}
+    .hero-grid{grid-template-columns:repeat(2,1fr);}
+  }
+
+  /* TOP NAV (mobile) */
+  .top-nav{
+    display:none;
+    position:fixed;top:0;left:0;right:0;
+    background:rgba(10,10,10,0.95);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+    padding:1rem 1.5rem;
+    z-index:100;
+    align-items:center;
+    justify-content:space-between;
+  }
+  @media(max-width:900px){
+    .top-nav{display:flex;}
+    section{padding-top:5rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV mobile -->
+<nav class="top-nav">
+  <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;">EY<span style="color:var(--accent);">.</span></span>
+  <a href="mailto:elamaranyuvaraj@gmail.com" class="btn-primary" style="font-size:0.7rem;padding:7px 14px;">Contact</a>
+</nav>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="avatar-wrap">
+  <img src="photo.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+</div>
+  <div class="sidebar-name">Elamaran Y</div>
+  <div class="sidebar-title">RF/Embedded Intern @ RF2Digital<br>IoT Intern @ MyPerro</div>
+  <div class="status-badge">Open to internships</div>
+
+  <ul class="nav-links">
+    <li><a href="#home" class="active"><span class="nav-icon">⌂</span> Home</a></li>
+    <li><a href="#about"><span class="nav-icon">◎</span> About</a></li>
+    <li><a href="#experience"><span class="nav-icon">◈</span> Experience</a></li>
+    <li><a href="#projects"><span class="nav-icon">◇</span> Projects</a></li>
+    <li><a href="#skills"><span class="nav-icon">◉</span> Skills</a></li>
+    <li><a href="#contact"><span class="nav-icon">◻</span> Contact</a></li>
+  </ul>
+
+  <div class="sidebar-social">
+    <a href="https://github.com/Elamaran-hub" target="_blank">GH</a>
+    <a href="https://linkedin.com/in/elamarany-56ab21215" target="_blank">LI</a>
+    <a href="mailto:elamaranyuvaraj@gmail.com">✉</a>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- HOME -->
+  <section id="home">
+    <p class="greeting fade-in">Hello, world — I'm</p>
+    <h1 class="hero-name fade-in">Elamaran <span>Y.</span></h1>
+    <p class="hero-tagline fade-in">ECE Sophomore · Embedded Systems & IoT Engineer</p>
+    <p class="hero-desc fade-in">
+      Building hardware that talks, senses, and adapts. Currently engineering smart wearables at MyPerro and ANC simulation pipelines at RF2Digital — from ESP32 firmware to MATLAB/Simulink models and C++ on embedded Linux.
+    </p>
+    <div class="hero-ctas fade-in">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+     <a href="Elamaran_resume.pdf" download class="btn-outline">Download Resume</a>
+    </div>
+
+    <div class="hero-grid fade-in">
+      <div class="stat-card">
+        <div class="stat-num">9.16</div>
+        <div class="stat-label">CGPA / 10</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2×</div>
+        <div class="stat-label">Active Internships</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Live Projects</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">// 01 — who i am</p>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <p>I'm a 2nd-year B.Tech ECE student at VIT Vellore (CGPA: 9.16), originally from Trichy. I made the transition from Mechanical Engineering to ECE — chasing my real interest in embedded systems and IoT.</p>
+        <p>I build things end-to-end: circuit design, firmware logic, analog front-ends, and system-level simulation. Whether it's flashing an ESP32 at 1 AM or debugging a Simulink ANC model — that's my zone.</p>
+        <p>Currently interning at <strong style="color:var(--accent)">RF2Digital</strong> (ANC for EVs) and <strong style="color:var(--accent)">MyPerro</strong> (smart pet wearable). I'm also a certified SolidWorks Associate.</p>
+        <div>
+          <span class="cert-badge">✦ CSWA Certified</span>
+          <span class="cert-badge">✦ SAE International</span>
+        </div>
+      </div>
+      <div class="fade-in">
+        <div class="info-table">
+          <div class="info-row">
+            <span class="info-label">INSTITUTION</span>
+            <span class="info-val">VIT Vellore</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">DEGREE</span>
+            <span class="info-val">B.Tech ECE · 2024–2028</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">LOCATION</span>
+            <span class="info-val">Vellore, Tamil Nadu</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">CGPA</span>
+            <span class="info-val" style="color:var(--accent)">9.16 / 10</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">GITHUB</span>
+            <span class="info-val" style="color:var(--accent2)">Elamaran-hub</span>
+          </div>
+        </div>
+        <div class="tech-tags" style="margin-top:1.5rem;">
+          <span class="tag accent">ESP32</span>
+          <span class="tag accent">MATLAB</span>
+          <span class="tag accent">Simulink</span>
+          <span class="tag">Embedded C/C++</span>
+          <span class="tag">FreeRTOS</span>
+          <span class="tag">GPS / LTE</span>
+          <span class="tag">LoRa</span>
+          <span class="tag">ROS 2</span>
+          <span class="tag">Proteus</span>
+          <span class="tag">LTspice</span>
+          <span class="tag">SolidWorks</span>
+          <span class="tag">Fusion 360</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">// 02 — where i've worked</p>
+    <h2 class="section-title">Experience</h2>
+    <div class="timeline fade-in">
+
+      <div class="timeline-item">
+        <div class="tl-header">
+          <div class="tl-role">RF/Embedded Systems Intern</div>
+          <span class="tl-period">May 2026 – Present</span>
+        </div>
+        <div class="tl-company">RF2Digital · Velachery, Chennai</div>
+        <p class="tl-desc">Working on ANC simulation for automotive platforms using MATLAB & Simulink. Implementing adaptive NLMS/IIR filter pipelines for noise suppression. Embedded firmware development in C/C++ on Odroid N2; PCB bring-up and system-level debugging of embedded control models.</p>
+        <div class="tl-tags">
+          <span class="tl-tag">MATLAB</span><span class="tl-tag">Simulink</span><span class="tl-tag">C/C++</span><span class="tl-tag">NLMS / IIR</span><span class="tl-tag">Odroid N2</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-header">
+          <div class="tl-role">IoT Developer Intern</div>
+          <span class="tl-period">Jan 2026 – Present</span>
+        </div>
+        <div class="tl-company">MyPerro · Vellore (TBI Incubated)</div>
+        <p class="tl-desc">Building a smart wearable collar for dogs with GPS, LTE (SIMCom A7672S), PPG/PCG biosensors, and IMU on ESP32. Designed analog front-end circuits for biosignal acquisition and developed FreeRTOS multi-task firmware architecture with triple-buffering and cloud telemetry.</p>
+        <div class="tl-tags">
+          <span class="tl-tag">ESP32</span><span class="tl-tag">FreeRTOS</span><span class="tl-tag">GPS / LTE</span><span class="tl-tag">PPG / PCG</span><span class="tl-tag">SIMCom A7672S</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-header">
+          <div class="tl-role">Electrical & Electronics Engineer</div>
+          <span class="tl-period">Jun 2025 – Mar 2026</span>
+        </div>
+        <div class="tl-company">Team Kshatriya Electric · SAE eBAJA · VIT</div>
+        <p class="tl-desc">Designed an ESP32 + LoRa telemetry system for real-time EV data acquisition on an electric ATV platform. Worked on BMS architecture, power electronics fundamentals, and vehicle telemetry subsystems.</p>
+        <div class="tl-tags">
+          <span class="tl-tag">ESP32</span><span class="tl-tag">LoRa</span><span class="tl-tag">BMS</span><span class="tl-tag">EV Systems</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-header">
+          <div class="tl-role">Robotics Development Member</div>
+          <span class="tl-period">Sep 2024 – Jun 2025</span>
+        </div>
+        <div class="tl-company">Team AutoZ VIT · Vellore</div>
+        <p class="tl-desc">Designed 4WD robotic platforms in Fusion 360; developed embedded control systems with Arduino/ESP32. Implemented robot odometry, path planning, and simulation using ROS 2 and Gazebo.</p>
+        <div class="tl-tags">
+          <span class="tl-tag">ROS 2</span><span class="tl-tag">Gazebo</span><span class="tl-tag">Arduino</span><span class="tl-tag">Fusion 360</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">// 03 — what i've built</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid fade-in">
+
+      <div class="project-card">
+       <a href="https://github.com/Elamaran-hub" target="_blank" class="project-link">↗</a>
+        <div class="project-num">01 — Ongoing</div>
+        <div class="project-title">Smart Dog Collar — MyPerro</div>
+        <p class="project-desc">ESP32 wearable integrating GPS, LTE, PPG/PCG biosensors and IMU for real-time canine health surveillance with geo-fencing support.</p>
+        <div class="project-stack">
+          <span class="stack-chip">ESP32</span><span class="stack-chip">FreeRTOS</span><span class="stack-chip">SIMCom A7672S</span><span class="stack-chip">INMP441</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <a href="https://github.com/Elamaran-hub" target="_blank" class="project-link">↗</a>
+        <div class="project-num">02 — RF2Digital</div>
+        <div class="project-title">ANC System for EV Cabin Audio</div>
+        <p class="project-desc">Active Noise Cancellation pipeline for automotive platforms using adaptive NLMS + multi-notch IIR filters achieving ~−10 dB noise reduction.</p>
+        <div class="project-stack">
+          <span class="stack-chip">MATLAB</span><span class="stack-chip">Simulink</span><span class="stack-chip">C++</span><span class="stack-chip">Odroid N2</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <a href="https://github.com/Elamaran-hub/uno-r4-wifi-peltier-controller" target="_blank" class="project-link">↗</a>
+        <div class="project-num">03 — GitHub</div>
+        <div class="project-title">Peltier Temperature Controller</div>
+        <p class="project-desc">Closed-loop temperature control system using Arduino UNO R4 WiFi, MOSFET PWM switching, and embedded PID firmware logic with IoT monitoring.</p>
+        <div class="project-stack">
+          <span class="stack-chip">Arduino</span><span class="stack-chip">PWM</span><span class="stack-chip">MOSFET</span><span class="stack-chip">IoT</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <a href="https://github.com/Elamaran-hub/Piezo-Energy_harvesting" target="_blank" class="project-link">↗</a>
+        <div class="project-num">04 — GitHub</div>
+        <div class="project-title">Piezoelectric Energy Harvester</div>
+        <p class="project-desc">Designed piezo disc, PVDF film and triboelectric harvesters for vehicle vibration zones. Simulated rectification, DC boost conditioning in Simulink + LTspice.</p>
+        <div class="project-stack">
+          <span class="stack-chip">LTspice</span><span class="stack-chip">Simulink</span><span class="stack-chip">PVDF</span><span class="stack-chip">Power Electronics</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <a href="https://github.com/Elamaran-hub/battery-bms-soc-estimation" target="_blank" class="project-link">↗</a>
+        <div class="project-num">05 — GitHub</div>
+        <div class="project-title">Battery SOC Estimation System</div>
+        <p class="project-desc">Voltage and current sensing modules for battery monitoring with basic State-of-Charge estimation algorithms and real-time data acquisition in MATLAB Simulink.</p>
+        <div class="project-stack">
+          <span class="stack-chip">MATLAB</span><span class="stack-chip">Simulink</span><span class="stack-chip">BMS</span><span class="stack-chip">ADC</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <a href="https://github.com/Elamaran-hub" target="_blank" class="project-link">↗</a>
+        <div class="project-num">06 — Research</div>
+        <div class="project-title">Wireless EV Charging (WPT)</div>
+        <p class="project-desc">Researching inductive wireless power transfer for EVs — coil design, efficiency optimization, alignment sensitivity, and static/dynamic charging feasibility for automotive WPT.</p>
+        <div class="project-stack">
+          <span class="stack-chip">Inductive WPT</span><span class="stack-chip">Resonant Coupling</span><span class="stack-chip">LTspice</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">// 04 — what i work with</p>
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-outer fade-in">
+
+      <div>
+        <div class="skill-group-title">Embedded & Firmware</div>
+        <div class="skill-item">
+          <span class="skill-name">Embedded C / C++</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+          <span class="skill-pct">88%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">ESP32 / Arduino</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+          <span class="skill-pct">90%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">FreeRTOS</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+          <span class="skill-pct">75%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">UART / I2C / SPI</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+          <span class="skill-pct">85%</span>
+        </div>
+
+        <div class="skill-group-title" style="margin-top:1.5rem">Simulation & Tools</div>
+        <div class="skill-item">
+          <span class="skill-name">MATLAB / Simulink</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+          <span class="skill-pct">85%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Proteus / LTspice</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div>
+          <span class="skill-pct">72%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">SolidWorks (CSWA)</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+          <span class="skill-pct">78%</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="skill-group-title">IoT & Wireless</div>
+        <div class="skill-item">
+          <span class="skill-name">GPS / GNSS Modules</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+          <span class="skill-pct">80%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">LTE (SIMCom A7672S)</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+          <span class="skill-pct">75%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">LoRa Communication</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+          <span class="skill-pct">80%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Sensor Interfacing</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+          <span class="skill-pct">88%</span>
+        </div>
+
+        <div class="skill-group-title" style="margin-top:1.5rem">Electronics & Hardware</div>
+        <div class="skill-item">
+          <span class="skill-name">Circuit Design</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+          <span class="skill-pct">80%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">PCB Bring-up / Debug</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div>
+          <span class="skill-pct">72%</span>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Power Electronics / BMS</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:68%"></div></div>
+          <span class="skill-pct">68%</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">// 05 — let's connect</p>
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="contact-grid fade-in">
+      <div>
+        <p class="contact-intro">I'm actively looking for embedded systems / IoT / automotive electronics internship opportunities. If you're working on interesting hardware or want to collaborate — let's talk.</p>
+
+        <a href="mailto:elamaranyuvaraj@gmail.com" class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div>
+            <span class="contact-label">EMAIL</span>
+            <span class="contact-val">elamaranyuvaraj@gmail.com</span>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/elamarany-56ab21215" target="_blank" class="contact-item">
+          <div class="contact-icon">in</div>
+          <div>
+            <span class="contact-label">LINKEDIN</span>
+            <span class="contact-val">elamarany-56ab21215</span>
+          </div>
+        </a>
+        <a href="https://github.com/Elamaran-hub" target="_blank" class="contact-item">
+          <div class="contact-icon" style="font-size:0.85rem;">gh</div>
+          <div>
+            <span class="contact-label">GITHUB</span>
+            <span class="contact-val">Elamaran-hub</span>
+          </div>
+        </a>
+        <a href="tel:+918015379167" class="contact-item">
+          <div class="contact-icon">☎</div>
+          <div>
+            <span class="contact-label">PHONE</span>
+            <span class="contact-val">+91 80153 79167</span>
+          </div>
+        </a>
+      </div>
+
+      <form class="contact-form" action="https://formspree.io/f/mqejzadk" method="POST">
+  <h3 style="font-family:'Syne',sans-serif;font-size:1rem;margin-bottom:1.2rem;color:var(--text);">Send a message</h3>
+
+  <div class="form-group">
+    <label class="form-label">Your Name</label>
+    <input type="text" name="name" class="form-input" placeholder="John Doe">
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Email</label>
+    <input type="email" name="email" class="form-input" placeholder="john@company.com">
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Message</label>
+    <textarea name="message" class="form-textarea" placeholder="I'd like to discuss..."></textarea>
+  </div>
+
+  <button type="submit" class="btn-primary" style="width:100%">Send Message →</button>
+
+</form>
+      </div>
+    </div>
+
+    <p style="margin-top:3rem;font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--muted);border-top:1px solid var(--border);padding-top:1.5rem;">
+      © 2026 Elamaran Y · Built with HTML/CSS/JS · Vellore, India
+    </p>
+  </section>
+
+</main>
+
+<script>
+// Fade in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(el => {
+    if(el.isIntersecting) el.target.classList.add('visible');
+  });
+}, {threshold: 0.08});
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Active nav link
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if(window.scrollY >= s.offsetTop - 200) current = s.getAttribute('id');
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if(a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+
+// Skill bar animation on scroll
+const skillBars = document.querySelectorAll('.skill-fill');
+const skillObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) e.target.style.transform = 'scaleX(1)';
+  });
+}, {threshold: 0.1});
+skillBars.forEach(b => skillObs.observe(b));
+</script>
+</body>
+</html>
