@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Elamaran Y — Embedded Systems, DSP & RF Engineer</title>
-  <meta name="description" content="Portfolio of Elamaran Y — ECE at VIT Vellore. Intern at RF2Digital (DSP & RF) & IoT Member at MyPerro. Specializing in Embedded C/C++, Audio DSP, SDR, and Wireless Power.">
+  <meta name="description" content="Portfolio of Elamaran Y — Pre-final year ECE at VIT Vellore. Intern at RF2Digital (Audio DSP & RF) and IoT Member at MyPerro. Specializing in embedded systems, digital signal processing, and wireless hardware.">
   
   <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,11 +46,10 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
-    /* Custom subtle glow & glassmorphic styling */
     .glass-nav {
-      background: rgba(11, 17, 32, 0.82);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(30, 41, 59, 0.7);
     }
     .hero-glow {
@@ -68,7 +67,6 @@
       height: 10px;
       border-radius: 50%;
     }
-    /* Custom scrollbar */
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #0B1120; }
     ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 3px; }
@@ -77,7 +75,6 @@
 </head>
 <body class="bg-[#0B1120] text-slate-100 font-body selection:bg-blue-600 selection:text-white relative min-h-screen">
 
-  <!-- Glow Background Effect -->
   <div class="hero-glow"></div>
 
   <!-- NAVIGATION -->
@@ -92,23 +89,21 @@
         </span>
       </a>
 
-      <!-- Desktop Nav Links -->
       <nav class="hidden md:flex items-center gap-8 font-sans text-sm font-medium text-slate-400">
         <a href="#about" class="hover:text-white transition-colors">About</a>
         <a href="#experience" class="hover:text-white transition-colors">Experience</a>
         <a href="#projects" class="hover:text-white transition-colors">Projects</a>
-        <a href="#skills" class="hover:text-white transition-colors">Arsenal</a>
+        <a href="#skills" class="hover:text-white transition-colors">Skills</a>
         <a href="#contact" class="hover:text-white transition-colors">Contact</a>
       </nav>
 
-      <!-- Action Button -->
       <div class="flex items-center gap-3">
         <a href="Elamaran_resume.pdf" download class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-mono font-semibold text-slate-200 transition-all hover:border-slate-500">
           <i data-lucide="file-down" class="w-3.5 h-3.5 text-blue-400"></i>
           Resume
         </a>
         <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-sans font-semibold text-white transition-all shadow-sm shadow-blue-500/20">
-          Let's Talk
+          Get in Touch
           <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
         </a>
       </div>
@@ -118,10 +113,10 @@
   <main class="max-w-6xl mx-auto px-6 pt-12 md:pt-16 pb-24 space-y-28">
 
     <!-- HERO SECTION -->
-    <section id="home" class="relative pt-4 pb-10">
+    <section id="home" class="relative pt-4 pb-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
-        <!-- Hero Text -->
+        <!-- Hero Left Column -->
         <div class="lg:col-span-7 space-y-6">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -129,18 +124,18 @@
           </div>
 
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-sans font-extrabold tracking-tight text-white leading-tight">
-            Building Systems That <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-teal-300 to-emerald-400">Sense, Filter & Power.</span>
+            I Engineer Hardware That <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-teal-300 to-emerald-400">Senses, Calculates & Transmits.</span>
           </h1>
 
-          <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl font-body">
-            Pre-final year ECE student at <strong class="text-slate-200">VIT Vellore (9.16 CGPA)</strong> specializing in <strong class="text-slate-200">Embedded C/C++, Real-Time Audio DSP</strong>, and <strong class="text-slate-200">RF / Software Defined Radio</strong>. Engineering hands-on firmware on microcontrollers and Linux platforms with microsecond deterministic control.
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl font-body">
+            Hey, I'm Elamaran — a pre-final year ECE student at VIT Vellore. I work on real-world engineering problems across embedded systems, audio digital signal processing (DSP), and RF hardware. Right now, I'm developing automotive noise-cancelling pipelines at RF2Digital and non-invasive pet health algorithms at MyPerro.
           </p>
 
           <!-- CTAs -->
           <div class="flex flex-wrap items-center gap-4 pt-2">
             <a href="#projects" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-sans font-semibold text-sm transition-all shadow-md shadow-blue-600/20 flex items-center gap-2">
-              <i data-lucide="code-2" class="w-4 h-4"></i>
-              Explore Engineering Work
+              <i data-lucide="cpu" class="w-4 h-4"></i>
+              View Projects
             </a>
             <a href="Elamaran_resume.pdf" download class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-slate-200 font-sans font-semibold text-sm transition-all flex items-center gap-2">
               <i data-lucide="download" class="w-4 h-4 text-slate-400"></i>
@@ -154,82 +149,80 @@
             </a>
           </div>
 
-          <!-- Fast Metrics -->
+          <!-- Key Fast Highlights -->
           <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-lg">
             <div>
-              <div class="text-2xl font-bold font-sans text-white">9.16</div>
-              <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mt-0.5">CGPA / 10</div>
+              <div class="text-xl sm:text-2xl font-bold font-sans text-white">Pre-Final</div>
+              <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mt-0.5">Year of Study</div>
             </div>
             <div>
-              <div class="text-2xl font-bold font-sans text-emerald-400">2×</div>
-              <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mt-0.5">Industry Internships</div>
+              <div class="text-xl sm:text-2xl font-bold font-sans text-emerald-400">2×</div>
+              <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mt-0.5">Active Internships</div>
             </div>
             <div>
-              <div class="text-2xl font-bold font-sans text-blue-400">85 kHz</div>
-              <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mt-0.5">WPT Resonant Band</div>
+              <div class="text-xl sm:text-2xl font-bold font-sans text-blue-400">4+</div>
+              <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mt-0.5">Live Projects</div>
             </div>
           </div>
         </div>
 
-        <!-- Hero Card / Terminal Display -->
+        <!-- Hero Right Column: Hardware Terminal Card with Updated Photo -->
         <div class="lg:col-span-5">
           <div class="bg-[#0F172A] border border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden group hover:border-slate-700 transition-all">
             
-            <!-- Terminal Header -->
             <div class="flex items-center justify-between pb-4 border-b border-slate-800">
               <div class="flex items-center gap-2">
                 <span class="code-dot bg-red-500/80"></span>
                 <span class="code-dot bg-amber-500/80"></span>
                 <span class="code-dot bg-emerald-500/80"></span>
               </div>
-              <span class="text-xs font-mono text-slate-500">elamaran@embedded-node: ~</span>
+              <span class="text-xs font-mono text-slate-500">elamaran@hardware-lab: ~</span>
             </div>
 
-            <!-- Profile Overview Snippet -->
+            <!-- Profile Info with Updated Picture -->
             <div class="mt-4 flex items-center gap-4">
-              <div class="w-16 h-16 rounded-xl overflow-hidden border border-slate-700 bg-slate-800 flex-shrink-0">
-                <img src="photo.jpg.png" alt="Elamaran Y" class="w-full h-full object-cover" onerror="this.src='photo.jpg'">
+              <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-blue-500/40 bg-slate-800 flex-shrink-0 shadow-md">
+                <img src="profile.png" alt="Elamaran Y" class="w-full h-full object-cover" onerror="this.src='photo.jpg'">
               </div>
               <div>
                 <h3 class="font-sans font-bold text-white text-base">Elamaran Y</h3>
-                <p class="text-xs font-mono text-blue-400 mt-0.5">B.Tech ECE · 2024–2028</p>
+                <p class="text-xs font-mono text-blue-400 mt-0.5">Electronics & Communication Engineering</p>
                 <p class="text-xs text-slate-400">VIT Vellore · Tamil Nadu, India</p>
               </div>
             </div>
 
-            <!-- Terminal Key Specs -->
+            <!-- Live Engineering Snapshot -->
             <div class="mt-5 space-y-2.5 font-mono text-xs">
               <div class="flex justify-between py-1.5 border-b border-slate-800/60">
-                <span class="text-slate-400">Current Focus</span>
-                <span class="text-emerald-400 font-medium">Audio DSP & RF/SDR Systems</span>
+                <span class="text-slate-400">Core Focus</span>
+                <span class="text-emerald-400 font-medium">Embedded C/C++ • Audio DSP</span>
               </div>
               <div class="flex justify-between py-1.5 border-b border-slate-800/60">
-                <span class="text-slate-400">Active R&D</span>
-                <span class="text-slate-200">RF2Digital (ANC / FM RDS)</span>
+                <span class="text-slate-400">At RF2Digital</span>
+                <span class="text-slate-200">Cabin Audio ANC & FM Broadcast</span>
               </div>
               <div class="flex justify-between py-1.5 border-b border-slate-800/60">
-                <span class="text-slate-400">IoT Wearables</span>
-                <span class="text-slate-200">MyPerro (Canine Telemetry)</span>
+                <span class="text-slate-400">At MyPerro</span>
+                <span class="text-slate-200">Heat-Flux Body Temp Algorithm</span>
               </div>
               <div class="flex justify-between py-1.5 border-b border-slate-800/60">
                 <span class="text-slate-400">EV Mobility</span>
-                <a href="https://wirefree-charge.vercel.app/" target="_blank" class="text-blue-400 hover:underline flex items-center gap-1">
+                <a href="https://elamaran-hub.github.io/Wirefree-Charge-Website/" target="_blank" class="text-blue-400 hover:underline flex items-center gap-1">
                   WireFree Charge <i data-lucide="external-link" class="w-3 h-3"></i>
                 </a>
               </div>
               <div class="flex justify-between py-1.5">
-                <span class="text-slate-400">Certifications</span>
+                <span class="text-slate-400">Credentials</span>
                 <span class="text-slate-300">CSWA Certified • SAE Member</span>
               </div>
             </div>
 
-            <!-- Live Status Indicator -->
             <div class="mt-5 p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between text-xs font-mono">
               <div class="flex items-center gap-2 text-slate-400">
                 <span class="w-2 h-2 rounded-full bg-blue-400"></span>
-                <span>DSP / Firmware Loop:</span>
+                <span>Active Status:</span>
               </div>
-              <span class="text-blue-400 font-semibold">&lt; 2.0 ms real-time</span>
+              <span class="text-blue-400 font-semibold">Designing & Building</span>
             </div>
 
           </div>
@@ -238,32 +231,32 @@
       </div>
     </section>
 
-    <!-- ABOUT ME -->
-    <section id="about" class="pt-8">
-      <div class="max-w-2xl mb-12">
-        <p class="text-xs font-mono text-blue-400 tracking-wider uppercase mb-2">01 // Engineering Background</p>
-        <h2 class="text-3xl font-sans font-bold text-white tracking-tight">Hands-On At The Silicon & Signal Boundary</h2>
+    <!-- ABOUT SECTION (Human & Grounded) -->
+    <section id="about" class="pt-4">
+      <div class="max-w-2xl mb-10">
+        <p class="text-xs font-mono text-blue-400 tracking-wider uppercase mb-2">01 // About Me</p>
+        <h2 class="text-3xl font-sans font-bold text-white tracking-tight">Solving Hard Hardware & Signal Challenges</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div class="md:col-span-7 space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
           <p>
-            I am a second-year Electronics and Communication Engineering undergraduate at VIT Vellore. My drive is engineering systems from ground zero: from hardware layout, analog front-ends, and sensor bring-up to low-level microcontroller firmware and mathematically intensive digital signal processing.
+            I study Electronics and Communication Engineering at VIT Vellore. My passion lies in building functional systems where electrical hardware and smart firmware meet—turning raw physical sensor signals into clean, actionable data.
           </p>
           <p>
-            At <strong class="text-white font-medium">RF2Digital</strong>, I build real-time audio Active Noise Cancellation (RANC) pipelines in C++ on embedded Linux (Odroid N2) and program microcontroller-driven FM radio & RDS digital subcarrier broadcast modules.
+            At <strong class="text-white font-medium">RF2Digital</strong>, I build real-time automotive Active Noise Cancellation (RANC) pipelines in C++ on embedded Linux (Odroid N2), and I've designed firmware routines for microcontrollers to control FM broadcast transmitters and inject 57 kHz RDS digital subcarriers.
           </p>
           <p>
-            At <strong class="text-white font-medium">MyPerro</strong>, I architected the multi-task FreeRTOS firmware running on the ESP32 for an intelligent canine wearable, interfacing GPS, cellular LTE (SIMCom A7672S), and custom bio-sensing analog circuits.
+            At <strong class="text-white font-medium">MyPerro</strong>, I tackled a difficult physical challenge: measuring a dog's core body temperature through dense fur without invasive probes. I built and calibrated a novel <strong class="text-emerald-400 font-medium">single heat-flux estimation mechanism and algorithm</strong>, combining cellular LTE data transmission with lightweight MQTT telemetry so pet parents get instant, reliable fever alerts.
           </p>
           <p>
-            I believe that great hardware engineering doesn't live solely in software simulation—it requires verifying signals on oscilloscopes, sniffing bus traffic with logic analyzers, and tuning resonant physical coils.
+            I enjoy being in the lab—soldering test circuits, hooking up logic analyzers, debugging UART and I2C buses, and tuning resonant coils until the math and physical reality align.
           </p>
         </div>
 
         <div class="md:col-span-5 space-y-4">
           <div class="bg-[#0F172A] border border-slate-800 rounded-2xl p-6 space-y-4">
-            <h4 class="font-sans font-bold text-sm text-white uppercase tracking-wider text-slate-400">Key Focus Disciplines</h4>
+            <h4 class="font-sans font-bold text-sm text-white uppercase tracking-wider text-slate-400">What I Do Best</h4>
             
             <div class="flex items-start gap-3">
               <div class="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 flex-shrink-0 mt-0.5">
@@ -271,27 +264,27 @@
               </div>
               <div>
                 <h5 class="text-sm font-semibold text-white">Embedded Firmware</h5>
-                <p class="text-xs text-slate-400 mt-0.5">Bare-metal C/C++, FreeRTOS, STM32, ESP32, and interrupt-driven hardware drivers.</p>
+                <p class="text-xs text-slate-400 mt-0.5">Writing clean C/C++ for STM32, ESP32, and ARM processors with reliable bus communication and power management.</p>
               </div>
             </div>
 
             <div class="flex items-start gap-3">
               <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 flex-shrink-0 mt-0.5">
-                <i data-lucide="radio" class="w-4 h-4"></i>
+                <i data-lucide="activity" class="w-4 h-4"></i>
               </div>
               <div>
-                <h5 class="text-sm font-semibold text-white">Audio DSP & Radio Systems</h5>
-                <p class="text-xs text-slate-400 mt-0.5">Adaptive filtering (NLMS/IIR), ASRC, Software Defined Radio (HackRF One), and FM RDS.</p>
+                <h5 class="text-sm font-semibold text-white">Signal Processing & Algorithms</h5>
+                <p class="text-xs text-slate-400 mt-0.5">Adaptive NLMS noise cancellation, Kalman filters for battery BMS, and heat-flux thermodynamic modeling.</p>
               </div>
             </div>
 
             <div class="flex items-start gap-3">
               <div class="w-8 h-8 rounded-lg bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 flex-shrink-0 mt-0.5">
-                <i data-lucide="zap" class="w-4 h-4"></i>
+                <i data-lucide="radio" class="w-4 h-4"></i>
               </div>
               <div>
-                <h5 class="text-sm font-semibold text-white">Wireless Power Transfer</h5>
-                <p class="text-xs text-slate-400 mt-0.5">85 kHz resonant inductive coupling, SAE J2954 EV standards, and ZVS converter design.</p>
+                <h5 class="text-sm font-semibold text-white">Radio & Wireless Telemetry</h5>
+                <p class="text-xs text-slate-400 mt-0.5">Cellular LTE streaming via MQTT, FM RDS broadcast synthesis, HackRF SDR spectrum analysis, and LoRa links.</p>
               </div>
             </div>
 
@@ -300,11 +293,11 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE TIMELINE -->
-    <section id="experience" class="pt-8">
-      <div class="max-w-2xl mb-12">
-        <p class="text-xs font-mono text-blue-400 tracking-wider uppercase mb-2">02 // Professional Experience</p>
-        <h2 class="text-3xl font-sans font-bold text-white tracking-tight">Where I've Contributed & Built</h2>
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience" class="pt-4">
+      <div class="max-w-2xl mb-10">
+        <p class="text-xs font-mono text-blue-400 tracking-wider uppercase mb-2">02 // Experience</p>
+        <h2 class="text-3xl font-sans font-bold text-white tracking-tight">Where I've Contributed</h2>
       </div>
 
       <div class="space-y-8 relative before:absolute before:inset-0 before:left-4 md:before:left-6 before:w-0.5 before:bg-slate-800">
@@ -323,69 +316,68 @@
               </span>
             </div>
             <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mt-3">
-              • Developing real-time Active Noise Cancellation (RANC) algorithms in MATLAB/Simulink and deploying C++ execution pipelines on Odroid N2 (embedded Linux) for automotive cabin acoustic suppression (&lt;2 ms latency).<br>
-              • Engineered software-controlled FM broadcast transmitter and digital Radio Data System (RDS) firmware on ESP32 interfacing Silicon Labs Si4713 and TCA I2C multiplexer with custom desktop GUI.<br>
-              • Analyzing baseband signal purity and RF spectrum modulation using Software Defined Radio (HackRF One).
+              • Developing real-time Active Noise Cancellation (RANC) algorithms in MATLAB/Simulink and implementing C++ pipelines on an Odroid N2 (embedded Linux) to reduce low-frequency road noise inside vehicle cabins (&lt;2 ms latency).<br>
+              • Built firmware routines on ESP32 to control an FM broadcast transmitter and inject 57 kHz RDS digital subcarriers (broadcasting station name and real-time text) managed through a desktop control interface.<br>
+              • Verified RF carrier purity, modulation stability, and spectrum behavior using a HackRF One Software Defined Radio.
             </p>
             <div class="flex flex-wrap gap-2 mt-4">
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">Embedded C++</span>
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">MATLAB / Simulink</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">Audio DSP</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">Audio DSP (NLMS)</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">FM Radio & RDS</span>
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">HackRF One (SDR)</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">Si4713 & TCA</span>
             </div>
           </div>
         </div>
 
-        <!-- Experience 2: MyPerro -->
+        <!-- Experience 2: MyPerro (Featuring Heat Flux Temp Algorithm) -->
         <div class="relative flex items-start gap-6 pl-10 md:pl-14">
           <div class="absolute left-2.5 md:left-4.5 -translate-x-1/2 w-4 h-4 rounded-full bg-emerald-500 border-4 border-[#0B1120]"></div>
           <div class="w-full bg-[#0F172A] border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
               <div>
                 <h3 class="text-base sm:text-lg font-sans font-bold text-white">IoT Team Member & Firmware Developer</h3>
-                <p class="text-xs sm:text-sm font-medium text-emerald-400">MyPerro (VIT-TBI Incubated Startup)</p>
+                <p class="text-xs sm:text-sm font-medium text-emerald-400">MyPerro (Smart Pet Wearables)</p>
               </div>
               <span class="inline-flex px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-mono font-medium border border-emerald-500/20 self-start sm:self-auto">
                 Jan 2026 – Present
               </span>
             </div>
             <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mt-3">
-              • Architected the embedded firmware for a canine smart collar wearable using ESP32 running FreeRTOS with multi-task task scheduling and power-optimized sleep states.<br>
-              • Integrated SIMCom A7672S LTE module with GPS fallback for continuous geolocation tracking and automated cloud telemetry.<br>
-              • Designed analog front-end conditioning circuits for PPG/PCG biosignals and calibrated 6-axis IMU for activity recognition.
+              • <strong class="text-emerald-400">Engineered a Single Heat-Flux Temperature Monitoring Algorithm</strong>: Solved the core problem of estimating canine internal body temperature accurately through dense fur by modeling conductive heat transfer and dynamic ambient dissipation, providing non-invasive fever detection with high repeatability.<br>
+              • Built cellular LTE connectivity and lightweight MQTT data streaming for real-time vitals and GPS coordinates to the cloud backend.<br>
+              • Calibrated analog front-end circuits and biosensors for continuous pet welfare monitoring with ultra-low battery drain.
             </p>
             <div class="flex flex-wrap gap-2 mt-4">
-              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">ESP32</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">FreeRTOS</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">SIMCom LTE</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">GPS</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">Analog Front-End</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">Heat-Flux Temperature Algorithm</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">Cellular LTE</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">MQTT Telemetry</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">Biosensing Hardware</span>
             </div>
           </div>
         </div>
 
-        <!-- Experience 3: Team Kshatriya Electric -->
+        <!-- Experience 3: Team Kshatriya Electric (Kalman Filter BMS Logic) -->
         <div class="relative flex items-start gap-6 pl-10 md:pl-14">
           <div class="absolute left-2.5 md:left-4.5 -translate-x-1/2 w-4 h-4 rounded-full bg-amber-500 border-4 border-[#0B1120]"></div>
           <div class="w-full bg-[#0F172A] border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
               <div>
                 <h3 class="text-base sm:text-lg font-sans font-bold text-white">Electrical & Vehicle Telemetry Engineer</h3>
-                <p class="text-xs sm:text-sm font-medium text-amber-400">Team Kshatriya Electric · SAE eBAJA · VIT</p>
+                <p class="text-xs sm:text-sm font-medium text-amber-400">Team Kshatriya Electric · SAE eBAJA</p>
               </div>
               <span class="inline-flex px-3 py-1 rounded-full bg-slate-800 text-slate-400 text-xs font-mono font-medium border border-slate-700 self-start sm:self-auto">
                 Jun 2025 – Mar 2026
               </span>
             </div>
             <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mt-3">
-              • Engineered real-time EV telemetry utilizing ESP32 and LoRa transceivers for long-range vehicle data streaming from track to pit lane.<br>
-              • Supported Battery Management System (BMS) cell balancing instrumentation, thermal monitoring, and low-voltage harness wiring.
+              • <strong class="text-amber-400">Developed a New BMS Algorithm Using Kalman Filter Logic</strong>: Designed an Extended Kalman Filter model for real-time battery pack State-of-Charge (SoC) estimation to overcome voltage recovery lag and measurement noise during aggressive off-road racing cycles.<br>
+              • Built an ESP32-based LoRa telemetry module streaming pack voltages, cell temperatures, and current draw from the racing vehicle directly to the pit garage.
             </p>
             <div class="flex flex-wrap gap-2 mt-4">
-              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">LoRa</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">BMS Telemetry</span>
-              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">ESP32</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">Kalman Filter SoC Logic</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">Battery BMS</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">LoRa Telemetry</span>
               <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">SAE eBAJA</span>
             </div>
           </div>
@@ -394,12 +386,12 @@
       </div>
     </section>
 
-    <!-- FEATURED ENGINEERING PROJECTS -->
-    <section id="projects" class="pt-8">
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="pt-4">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
         <div>
-          <p class="text-xs font-mono text-blue-400 tracking-wider uppercase mb-2">03 // Project Portfolio</p>
-          <h2 class="text-3xl font-sans font-bold text-white tracking-tight">Featured Engineering Projects</h2>
+          <p class="text-xs font-mono text-blue-400 tracking-wider uppercase mb-2">03 // Selected Projects</p>
+          <h2 class="text-3xl font-sans font-bold text-white tracking-tight">Things I've Built & Tested</h2>
         </div>
         <div class="flex items-center gap-2 font-mono text-xs text-slate-400">
           <span>Filter:</span>
@@ -417,19 +409,19 @@
           <div>
             <div class="flex items-center justify-between text-xs font-mono text-blue-400 mb-3">
               <span>01 // RF2Digital</span>
-              <span class="px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/20">RF & Broadcast</span>
+              <span class="px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/20">RF Broadcast</span>
             </div>
             <h3 class="font-sans font-bold text-lg text-white group-hover:text-blue-400 transition-colors">
               Software-Controlled FM Radio & RDS Transmission Platform
             </h3>
-            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-2.5">
-              Engineered an embedded FM broadcast and digital Radio Data System (RDS) transmission system. Interfaced ESP32 with Silicon Labs Si4713 transceiver over I2C via a TCA multiplexer, implementing 57 kHz RDS subcarrier injection (PS station ID & RT text) with desktop C# GUI control and HackRF SDR spectrum analysis.
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mt-2.5">
+              Built an embedded FM broadcast and digital Radio Data System (RDS) transmitter on ESP32 interfacing an RF transceiver over I2C with bus multiplexing. Enables software frequency tuning across 76–108 MHz, power staging, and injecting 57 kHz RDS subcarriers for station text, verified with HackRF SDR spectrum analysis.
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
             <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-400">
               <span class="px-2 py-0.5 rounded bg-slate-800">ESP32</span>
-              <span class="px-2 py-0.5 rounded bg-slate-800">Si4713</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800">RF Transceiver</span>
               <span class="px-2 py-0.5 rounded bg-slate-800">RDS 57 kHz</span>
               <span class="px-2 py-0.5 rounded bg-slate-800">HackRF SDR</span>
             </div>
@@ -446,8 +438,8 @@
             <h3 class="font-sans font-bold text-lg text-white group-hover:text-emerald-400 transition-colors">
               Automotive Audio DSP & Cabin Road Noise Cancellation (RANC)
             </h3>
-            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-2.5">
-              Developed an end-to-end, sub-2ms latency embedded audio signal processing engine on Odroid N2 (ARM Cortex). Implemented adaptive Normalized LMS (NLMS) filters for ~-10 dB acoustic cancellation alongside Asynchronous Sample Rate Conversion (ASRC), multi-band IIR equalization, and automated THD testing.
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mt-2.5">
+              Developed a real-time embedded audio pipeline in C++ on an Odroid N2 (ARM Cortex) to eliminate low-frequency road noise inside car cabins with &lt;2 ms execution latency. Implemented adaptive Normalized LMS (NLMS) filtering, asynchronous sample rate conversion (ASRC), and multi-band IIR equalization.
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
@@ -460,20 +452,20 @@
           </div>
         </div>
 
-        <!-- Project 3: WireFree Charge Platform -->
+        <!-- Project 3: WireFree Charge Platform (LIVE GITHUB PAGES LINK - NO 404!) -->
         <div class="project-item bg-[#0F172A] border border-slate-800 hover:border-blue-500/40 rounded-2xl p-6 transition-all group flex flex-col justify-between" data-cat="power-ev">
           <div>
             <div class="flex items-center justify-between text-xs font-mono text-blue-400 mb-3">
-              <span>03 // CleanTech & Mobility</span>
-              <a href="https://wirefree-charge.vercel.app/" target="_blank" class="inline-flex items-center gap-1 text-xs text-blue-400 hover:underline">
-                Live Site <i data-lucide="external-link" class="w-3 h-3"></i>
+              <span>03 // CleanTech</span>
+              <a href="https://elamaran-hub.github.io/Wirefree-Charge-Website/" target="_blank" class="inline-flex items-center gap-1 text-xs text-blue-400 hover:underline">
+                Live Deployment <i data-lucide="external-link" class="w-3 h-3"></i>
               </a>
             </div>
             <h3 class="font-sans font-bold text-lg text-white group-hover:text-blue-400 transition-colors">
               WireFree Charge — 85 kHz Resonant Wireless EV Infrastructure
             </h3>
-            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-2.5">
-              Conceptualized and engineered a commercial wireless EV charging platform compliant with SAE J2954. Featuring 85 kHz high-efficiency resonant inductive coupling, zero active roadway electronics, an interactive dynamic highway charging simulator, and automated B2B fleet economics modeling.
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mt-2.5">
+              Designed a commercial wireless EV charging system adhering to global SAE J2954 standards. Employs 85 kHz resonant inductive coupling with vehicle-side adaptive tuning to eliminate roadway electronics, accompanied by an interactive dynamic charging simulator and fleet economics tool.
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
@@ -481,26 +473,50 @@
               <span class="px-2 py-0.5 rounded bg-slate-800">85 kHz WPT</span>
               <span class="px-2 py-0.5 rounded bg-slate-800">SAE J2954</span>
               <span class="px-2 py-0.5 rounded bg-slate-800">ZVS Inverter</span>
-              <span class="px-2 py-0.5 rounded bg-slate-800">GridMind</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800">Fleet Pilot</span>
             </div>
-            <a href="https://wirefree-charge.vercel.app/" target="_blank" class="text-blue-400 hover:text-white transition-colors">
+            <a href="https://elamaran-hub.github.io/Wirefree-Charge-Website/" target="_blank" class="text-blue-400 hover:text-white transition-colors">
               <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
             </a>
           </div>
         </div>
 
-        <!-- Project 4: RiderShield AI -->
+        <!-- Project 4: MyPerro Smart Collar (Heat Flux Algorithm Highlighted) -->
+        <div class="project-item bg-[#0F172A] border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-6 transition-all group flex flex-col justify-between" data-cat="embedded-iot">
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono text-emerald-400 mb-3">
+              <span>04 // MyPerro Innovation</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">Custom Algorithm</span>
+            </div>
+            <h3 class="font-sans font-bold text-lg text-white group-hover:text-emerald-400 transition-colors">
+              Single Heat-Flux Temperature Monitoring Wearable
+            </h3>
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mt-2.5">
+              Created an innovative heat-flux estimation mechanism and algorithm to accurately measure canine core body temperature through fur without invasive probes. Transmits health telemetry and GPS coordinates over cellular LTE using lightweight MQTT to provide pet parents with instant fever warnings.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-400">
+              <span class="px-2 py-0.5 rounded bg-slate-800">Heat-Flux Algorithm</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800">Cellular LTE</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800">MQTT Protocol</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800">Biosensing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5: RiderShield AI -->
         <div class="project-item bg-[#0F172A] border border-slate-800 hover:border-amber-500/40 rounded-2xl p-6 transition-all group flex flex-col justify-between" data-cat="embedded-iot">
           <div>
             <div class="flex items-center justify-between text-xs font-mono text-amber-400 mb-3">
-              <span>04 // Edge AI & Telemetry</span>
-              <span class="px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">Hackathon Lead</span>
+              <span>05 // Edge AI & Telemetry</span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">Safety Network</span>
             </div>
             <h3 class="font-sans font-bold text-lg text-white group-hover:text-amber-400 transition-colors">
               RiderShield AI — Spatial Safety & Collision Prevention Network
             </h3>
-            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-2.5">
-              An edge-intelligent spatial safety system for two-wheeler delivery riders. Features on-helmet YOLOv8-nano computer vision computing Time-To-Collision (TTC), paired with an on-bike ESP32-S3 IoT node mapping potholes, measuring water levels for 50-meter flash-flood avoidance, and triggering automated crash SOS.
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mt-2.5">
+              An edge-intelligent safety network protecting two-wheeler delivery riders. Employs on-helmet computer vision to compute forward obstacle Time-To-Collision (TTC), paired with an on-bike IoT node crowd-mapping road potholes and measuring water levels for 50-meter hyperlocal flash-flood avoidance with automated crash SOS dispatch.
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
@@ -508,36 +524,12 @@
               <span class="px-2 py-0.5 rounded bg-slate-800">ESP32-S3</span>
               <span class="px-2 py-0.5 rounded bg-slate-800">Raspberry Pi</span>
               <span class="px-2 py-0.5 rounded bg-slate-800">YOLOv8</span>
-              <span class="px-2 py-0.5 rounded bg-slate-800">IMU / LTE</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800">IMU Telemetry</span>
             </div>
           </div>
         </div>
 
-        <!-- Project 5: Smart Dog Collar (MyPerro) -->
-        <div class="project-item bg-[#0F172A] border border-slate-800 hover:border-emerald-500/40 rounded-2xl p-6 transition-all group flex flex-col justify-between" data-cat="embedded-iot">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono text-emerald-400 mb-3">
-              <span>05 // MyPerro Wearable</span>
-              <span class="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">Startup Product</span>
-            </div>
-            <h3 class="font-sans font-bold text-lg text-white group-hover:text-emerald-400 transition-colors">
-              Canine Bio-Sensing Smart Collar Wearable
-            </h3>
-            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-2.5">
-              Built multi-task FreeRTOS firmware on ESP32 for animal health surveillance. Interfaced SIMCom A7672S LTE, GNSS geo-fencing, analog PPG/PCG optical biosignal acquisition, and low-power wake-on-motion power states.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-400">
-              <span class="px-2 py-0.5 rounded bg-slate-800">ESP32</span>
-              <span class="px-2 py-0.5 rounded bg-slate-800">FreeRTOS</span>
-              <span class="px-2 py-0.5 rounded bg-slate-800">LTE Cat-1</span>
-              <span class="px-2 py-0.5 rounded bg-slate-800">Analog PPG</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 6: Battery BMS SOC Estimation -->
+        <!-- Project 6: Battery BMS SoC with Kalman Filter -->
         <div class="project-item bg-[#0F172A] border border-slate-800 hover:border-blue-500/40 rounded-2xl p-6 transition-all group flex flex-col justify-between" data-cat="power-ev">
           <div>
             <div class="flex items-center justify-between text-xs font-mono text-blue-400 mb-3">
@@ -547,18 +539,18 @@
               </a>
             </div>
             <h3 class="font-sans font-bold text-lg text-white group-hover:text-blue-400 transition-colors">
-              Battery BMS State-of-Charge (SoC) Estimation
+              Battery BMS Kalman Filter State-of-Charge (SoC) Estimation
             </h3>
-            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-2.5">
-              Simulated voltage and current sensing algorithms for lithium battery packs in MATLAB & Simulink. Implemented Coulomb counting and Kalman filter estimation models for accurate real-time capacity and health tracking.
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mt-2.5">
+              Developed an Extended Kalman Filter algorithm in MATLAB & Simulink to estimate real-time State-of-Charge for lithium battery packs under dynamic load cycles. Successfully eliminates voltage measurement noise and drift for accurate battery pack health monitoring.
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
             <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-400">
+              <span class="px-2 py-0.5 rounded bg-slate-800">Kalman Filter</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800">BMS</span>
               <span class="px-2 py-0.5 rounded bg-slate-800">MATLAB</span>
               <span class="px-2 py-0.5 rounded bg-slate-800">Simulink</span>
-              <span class="px-2 py-0.5 rounded bg-slate-800">BMS</span>
-              <span class="px-2 py-0.5 rounded bg-slate-800">Kalman Filter</span>
             </div>
             <a href="https://github.com/Elamaran-hub/battery-bms-soc-estimation" target="_blank" class="text-blue-400 hover:text-white transition-colors">
               <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
@@ -578,8 +570,8 @@
             <h3 class="font-sans font-bold text-lg text-white group-hover:text-blue-400 transition-colors">
               Arduino UNO R4 WiFi Peltier Closed-Loop Controller
             </h3>
-            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-2.5">
-              Closed-loop precision thermoelectric Peltier controller built on Arduino UNO R4 WiFi. Implemented high-current MOSFET PWM drive circuitry, PID feedback loop, and live IoT cloud temperature telemetry.
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mt-2.5">
+              A closed-loop thermoelectric Peltier temperature controller using Arduino UNO R4 WiFi. Features high-current MOSFET PWM drive circuitry, precision PID feedback loop, and live IoT cloud telemetry.
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
@@ -606,8 +598,8 @@
             <h3 class="font-sans font-bold text-lg text-white group-hover:text-emerald-400 transition-colors">
               Piezoelectric Vibration Energy Harvester
             </h3>
-            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-2.5">
-              Harvesting low-frequency mechanical vehicle vibrations via PVDF film and PZT piezo elements. Designed full-wave synchronous rectifier and DC boost stage in LTspice and Simulink for self-powered wireless sensors.
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mt-2.5">
+              Harvested low-frequency mechanical vibrations from vehicle chassis using PVDF films and PZT piezo discs. Engineered full-wave synchronous rectification and DC boost conditioning stages in LTspice and Simulink for autonomous wireless sensor power.
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
@@ -625,17 +617,15 @@
       </div>
     </section>
 
-    <!-- TECHNICAL ARSENAL (REPLACING PROGRESS BARS WITH AUTHENTIC STACK) -->
-    <section id="skills" class="pt-8">
-      <div class="max-w-2xl mb-12">
-        <p class="text-xs font-mono text-blue-400 tracking-wider uppercase mb-2">04 // Core Competencies</p>
-        <h2 class="text-3xl font-sans font-bold text-white tracking-tight">Technical Arsenal & Tooling</h2>
-        <p class="text-slate-400 text-sm mt-2">Classified by actual engineering practice rather than arbitrary percentages.</p>
+    <!-- TECHNICAL SKILLS ARSENAL -->
+    <section id="skills" class="pt-4">
+      <div class="max-w-2xl mb-10">
+        <p class="text-xs font-mono text-blue-400 tracking-wider uppercase mb-2">04 // Capabilities</p>
+        <h2 class="text-3xl font-sans font-bold text-white tracking-tight">Technical Arsenal</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
-        <!-- Column 1 -->
         <div class="bg-[#0F172A] border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all">
           <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-4">
             <i data-lucide="cpu" class="w-5 h-5"></i>
@@ -643,15 +633,13 @@
           <h3 class="font-sans font-bold text-white text-base mb-3">Embedded Firmware</h3>
           <ul class="space-y-2 text-xs font-mono text-slate-300">
             <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>Embedded C / C++</li>
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>FreeRTOS Multi-Tasking</li>
             <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>ESP32 / ESP32-S3</li>
             <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>STM32 (ARM Cortex-M)</li>
             <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>Arduino UNO R4 WiFi</li>
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>Bare-Metal Registers</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>Bare-Metal Drivers</li>
           </ul>
         </div>
 
-        <!-- Column 2 -->
         <div class="bg-[#0F172A] border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all">
           <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-4">
             <i data-lucide="activity" class="w-5 h-5"></i>
@@ -659,15 +647,13 @@
           <h3 class="font-sans font-bold text-white text-base mb-3">DSP & RF Systems</h3>
           <ul class="space-y-2 text-xs font-mono text-slate-300">
             <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Software Defined Radio (SDR)</li>
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>HackRF One Analysis</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>HackRF One Spectrum Analysis</li>
             <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>FM Radio & RDS 57 kHz</li>
             <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Adaptive LMS / NLMS</li>
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>ASRC Clock Conversion</li>
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>IIR / FIR Multi-Notch</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>ASRC Sample Rate Conversion</li>
           </ul>
         </div>
 
-        <!-- Column 3 -->
         <div class="bg-[#0F172A] border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all">
           <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-4">
             <i data-lucide="network" class="w-5 h-5"></i>
@@ -675,15 +661,13 @@
           <h3 class="font-sans font-bold text-white text-base mb-3">Bus & Protocols</h3>
           <ul class="space-y-2 text-xs font-mono text-slate-300">
             <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>I2C & TCA Multiplexing</li>
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>SPI Bus Drivers</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>SPI Bus Communication</li>
             <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>UART Serial Comm</li>
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>CAN Bus Telemetry</li>
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>LoRa (SX1276/78)</li>
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Cellular LTE (SIMCom)</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>Cellular LTE (MQTT)</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>LoRa Long-Range Links</li>
           </ul>
         </div>
 
-        <!-- Column 4 -->
         <div class="bg-[#0F172A] border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all">
           <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-4">
             <i data-lucide="wrench" class="w-5 h-5"></i>
@@ -691,11 +675,10 @@
           <h3 class="font-sans font-bold text-white text-base mb-3">Simulation & Tools</h3>
           <ul class="space-y-2 text-xs font-mono text-slate-300">
             <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>MATLAB & Simulink</li>
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>LTspice / Proteus</li>
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>SolidWorks (CSWA Cert)</li>
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Fusion 360</li>
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Oscilloscope & Logic Analyser</li>
-            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Linux Audio & Git</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>LTspice Circuit Simulation</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>SolidWorks (CSWA Certified)</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Oscilloscopes & Logic Analyzers</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Embedded Linux & Git</li>
           </ul>
         </div>
 
@@ -703,15 +686,15 @@
     </section>
 
     <!-- CONTACT SECTION -->
-    <section id="contact" class="pt-8">
+    <section id="contact" class="pt-4">
       <div class="bg-[#0F172A] border border-slate-800 rounded-3xl p-8 md:p-12 relative overflow-hidden">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
           
           <div class="lg:col-span-6 space-y-6">
-            <p class="text-xs font-mono text-blue-400 tracking-wider uppercase">05 // Direct Inquiries</p>
-            <h2 class="text-3xl sm:text-4xl font-sans font-extrabold text-white tracking-tight">Let's Build Something High-Performance.</h2>
+            <p class="text-xs font-mono text-blue-400 tracking-wider uppercase">05 // Inquiries</p>
+            <h2 class="text-3xl sm:text-4xl font-sans font-extrabold text-white tracking-tight">Let's Connect & Build.</h2>
             <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
-              Whether you are discussing embedded firmware architecture, digital signal processing pipelines, or clean-tech hardware, I'm always open to discussing new challenges and collaborative projects.
+              Whether you are working on embedded firmware, digital signal processing algorithms, or wireless hardware, I'm always open to discussing technical ideas, collaborative projects, and engineering opportunities.
             </p>
 
             <div class="space-y-4 pt-4 font-mono text-xs">
@@ -736,7 +719,7 @@
             </div>
           </div>
 
-          <!-- Form connected to elamaranyuvaraj@gmail.com via FormSubmit -->
+          <!-- Contact Form connected directly to elamaranyuvaraj@gmail.com -->
           <div class="lg:col-span-6">
             <form id="portfolioContactForm" class="space-y-4 bg-slate-900/80 p-6 rounded-2xl border border-slate-800">
               <input type="hidden" name="_subject" value="New Portfolio Inquiry for Elamaran Y">
@@ -744,17 +727,17 @@
               
               <div>
                 <label class="block text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">Your Name</label>
-                <input type="text" id="contactName" required placeholder="Dr. / Eng. First Last" class="w-full bg-[#0F172A] border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 font-body">
+                <input type="text" id="contactName" required placeholder="Name / Team" class="w-full bg-[#0F172A] border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 font-body">
               </div>
 
               <div>
                 <label class="block text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">Email Address</label>
-                <input type="email" id="contactEmail" required placeholder="name@company.com" class="w-full bg-[#0F172A] border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 font-body">
+                <input type="email" id="contactEmail" required placeholder="email@domain.com" class="w-full bg-[#0F172A] border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 font-body">
               </div>
 
               <div>
-                <label class="block text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">Project / Inquiry Notes</label>
-                <textarea id="contactMessage" rows="4" required placeholder="Tell me about your team, role, or technical challenge..." class="w-full bg-[#0F172A] border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 font-body resize-none"></textarea>
+                <label class="block text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">Message / Inquiry</label>
+                <textarea id="contactMessage" rows="4" required placeholder="Tell me about your project, role, or technical challenge..." class="w-full bg-[#0F172A] border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 font-body resize-none"></textarea>
               </div>
 
               <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-sans font-bold tracking-wide uppercase transition-all shadow-md shadow-blue-600/20 flex items-center justify-center gap-2">
@@ -774,14 +757,14 @@
   <footer class="border-t border-slate-800/80 py-8 text-center text-xs font-mono text-slate-500">
     <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
-        Designed & Engineered by <span class="text-slate-300 font-medium">Elamaran Y</span> · Vellore Institute of Technology
+        Designed & Built by <span class="text-slate-300 font-medium">Elamaran Y</span> · ECE, VIT Vellore
       </div>
       <div class="flex items-center gap-4 text-slate-400">
         <a href="https://github.com/Elamaran-hub" target="_blank" class="hover:text-white">GitHub</a>
         <span>•</span>
         <a href="https://linkedin.com/in/elamaran-y-56ab21215" target="_blank" class="hover:text-white">LinkedIn</a>
         <span>•</span>
-        <a href="https://wirefree-charge.vercel.app/" target="_blank" class="hover:text-white">WireFree Charge</a>
+        <a href="https://elamaran-hub.github.io/Wirefree-Charge-Website/" target="_blank" class="hover:text-white">WireFree Charge</a>
       </div>
     </div>
   </footer>
@@ -790,7 +773,6 @@
   <script>
     lucide.createIcons();
 
-    // Project filtering logic
     function filterProjects(category) {
       document.querySelectorAll('.filter-btn').forEach(btn => {
         if(btn.dataset.filter === category) {
@@ -812,7 +794,6 @@
       });
     }
 
-    // Contact form handling with FormSubmit
     const form = document.getElementById('portfolioContactForm');
     if (form) {
       form.addEventListener('submit', async (e) => {
@@ -834,17 +815,17 @@
               'Accept': 'application/json'
             },
             body: JSON.stringify({
-              _subject: `New Portfolio Lead: ${name}`,
+              _subject: `New Portfolio Message from: ${name}`,
               _template: 'table',
               sender_name: name,
               sender_email: email,
               message_content: message
             })
           });
-          alert('Thank you! Your message has been sent directly to elamaranyuvaraj@gmail.com.');
+          alert('Message sent successfully to elamaranyuvaraj@gmail.com!');
           form.reset();
         } catch(err) {
-          alert('Message logged. You can also email directly at elamaranyuvaraj@gmail.com.');
+          alert('Message logged. You can also write directly to elamaranyuvaraj@gmail.com');
         }
 
         submitBtn.disabled = false;
